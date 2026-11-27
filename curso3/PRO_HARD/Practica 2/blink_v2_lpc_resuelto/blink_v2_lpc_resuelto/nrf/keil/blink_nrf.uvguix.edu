@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<ProjectGui xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="project_guix.xsd">
+
+  <SchemaVersion>-6.1</SchemaVersion>
+
+  <Header>### uVision Project, (C) Keil Software</Header>
+
+  <ViewPool/>
+
+  <SECTreeCtrl>
+    <View>
+      <WinId>38003</WinId>
+      <ViewName>Registers</ViewName>
+      <TableColWidths>188 122</TableColWidths>
+    </View>
+    <View>
+      <WinId>346</WinId>
+      <ViewName>Code Coverage</ViewName>
+      <TableColWidths>1408 160</TableColWidths>
+    </View>
+    <View>
+      <WinId>204</WinId>
+      <ViewName>Performance Analyzer</ViewName>
+      <TableColWidths>1568</TableColWidths>
+    </View>
+  </SECTreeCtrl>
+
+  <TreeListPane>
+    <View>
+      <WinId>35141</WinId>
+      <ViewName>Event Statistics</ViewName>
+      <UserString></UserString>
+      <TableColWidths>200 50 700</TableColWidths>
+    </View>
+    <View>
+      <WinId>1506</WinId>
+      <ViewName>Symbols</ViewName>
+      <UserString></UserString>
+      <TableColWidths>106 106 106</TableColWidths>
+    </View>
+    <View>
+      <WinId>1936</WinId>
+      <ViewName>Watch 1</ViewName>
+      <UserString></UserString>
+      <TableColWidths>200 133 133</TableColWidths>
+    </View>
+    <View>
+      <WinId>1937</WinId>
+      <ViewName>Watch 2</ViewName>
+      <UserString></UserString>
+      <TableColWidths>200 133 133</TableColWidths>
+    </View>
+    <View>
+      <WinId>1935</WinId>
+      <ViewName>Call Stack + Locals</ViewName>
+      <UserString></UserString>
+      <TableColWidths>200 133 133</TableColWidths>
+    </View>
+    <View>
+      <WinId>2506</WinId>
+      <ViewName>Trace Data</ViewName>
+      <UserString></UserString>
+      <TableColWidths>75 135 130 95 70 230 200 150</TableColWidths>
+    </View>
+    <View>
+      <WinId>466</WinId>
+      <ViewName>Source Browser</ViewName>
+      <UserString>500</UserString>
+      <TableColWidths>300</TableColWidths>
+    </View>
+  </TreeListPane>
+
+  <CompViewPool/>
+
+  <WindowSettings>
+    <LogicAnalizer>
+      <ShowLACursor>1</ShowLACursor>
+      <ShowSignalInfo>1</ShowSignalInfo>
+      <ShowCycles>0</ShowCycles>
+      <LeftSideBarSize>0</LeftSideBarSize>
+      <TimeBaseIndex>-1</TimeBaseIndex>
+    </LogicAnalizer>
+  </WindowSettings>
+
+  <WinLayoutEx>
+    <sActiveDebugView></sActiveDebugView>
+    <WindowPosition>
+      <length>44</length>
+      <flags>0</flags>
+      <showCmd>1</showCmd>
+      <MinPosition>
+        <xPos>-1</xPos>
+        <yPos>-1</yPos>
+      </MinPosition>
+      <MaxPosition>
+        <xPos>-1</xPos>
+        <yPos>-1</yPos>
+      </MaxPosition>
+      <NormalPosition>
+        <Top>199</Top>
+        <Left>0</Left>
+        <Right>1080</Right>
+        <Bottom>837</Bottom>
+      </NormalPosition>
+    </WindowPosition>
+    <MDIClientArea>
+      <RegID>0</RegID>
+      <MDITabState>
+        <Len>963</Len>
+        <Data>01000000040000000100000001000000010000000100000000000000020000000000000001000000010000000000000028000000280000000100000005000000040000000100000077433A5C55736572735C65647537675C496E67656E69657269612D496E666F726D61746963615C637572736F335C50524F5F484152445C507261637469636120325C626C696E6B5F76325F6C70635F72657375656C746F5C626C696E6B5F76325F6C70635F72657375656C746F5C7372635C6D61696E2E6300000000066D61696E2E6300000000C5D4F200FFFFFFFF7B433A5C55736572735C65647537675C496E67656E69657269612D496E666F726D61746963615C637572736F335C50524F5F484152445C507261637469636120325C626C696E6B5F76325F6C70635F72657375656C746F5C626C696E6B5F76325F6C70635F72657375656C746F5C7372635C6472765F6C6564732E63000000000A6472765F6C6564732E6300000000FFDC7800FFFFFFFF89433A5C55736572735C65647537675C496E67656E69657269612D496E666F726D61746963615C637572736F335C50524F5F484152445C507261637469636120325C626C696E6B5F76325F6C70635F72657375656C746F5C626C696E6B5F76325F6C70635F72657375656C746F5C6E72665C7372635F6E72665C68616C5F7469656D706F5F6E72662E63000000001068616C5F7469656D706F5F6E72662E6300000000BECEA100FFFFFFFF89433A5C55736572735C65647537675C496E67656E69657269612D496E666F726D61746963615C637572736F335C50524F5F484152445C507261637469636120325C626C696E6B5F76325F6C70635F72657375656C746F5C626C696E6B5F76325F6C70635F72657375656C746F5C6C70635C7372635F6C70635C68616C5F7469656D706F5F6C70632E63000000001068616C5F7469656D706F5F6C70632E6300000000F0A0A100FFFFFFFF7D433A5C55736572735C65647537675C496E67656E69657269612D496E666F726D61746963615C637572736F335C50524F5F484152445C507261637469636120325C626C696E6B5F76325F6C70635F72657375656C746F5C626C696E6B5F76325F6C70635F72657375656C746F5C7372635C6472765F7469656D706F2E68000000000C6472765F7469656D706F2E6800000000BCA8E100FFFFFFFF0100000010000000C5D4F200FFDC7800BECEA100F0A0A100BCA8E1009CC1B600F7B88600D9ADC200A5C2D700B3A6BE00EAD6A300F6FA7D00B5E99D005FC3CF00C1838300CACAD500010000000000000002000000450600006F000000FF090000C0040000</Data>
+      </MDITabState>
+    </MDIClientArea>
+  </WinLayoutEx>
+
+</ProjectGui>

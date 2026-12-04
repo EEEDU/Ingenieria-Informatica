@@ -1,0 +1,16 @@
+# Pod básico del cliente: sin tolerancia a fallos ni nombre DNS (nadie lo
+# busca a él; es él quien contacta con las réplicas). Se queda dormido y se
+# usa con: kubectl exec cliente -- cltraft <prueba|estado> <nodos...>
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cliente
+spec:
+  restartPolicy: Never            # si muere, no se reinicia (no hace falta)
+  containers:
+  - name: cltraft
+    image: localhost:5001/cltraft:latest   # imagen alpine: tiene shell y sleep
+    imagePullPolicy: Always
+    # No lanza el cliente directamente: solo mantiene vivo el pod para poder
+    # entrar con "kubectl exec" (la imagen scratch del servidor no tendría sleep)
+    command: ["sleep", "infinity"]

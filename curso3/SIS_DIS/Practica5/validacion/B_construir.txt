@@ -1,0 +1,10 @@
+== Compilando (CGO_ENABLED=0)
+== Imagen localhost:5001/srvraft:latest
+sha256:841d8bf590719c3136fea9f1b63d6bad7e9049847e5bb8964223d5d0288be7da
+localhost:5001/srvraft:latest
+== Imagen localhost:5001/cltraft:latest
+sha256:38c6c527512c490f0e5617e4caa915f109fb23f4ea4f06764494e9929b87943d
+localhost:5001/cltraft:latest
+== Imágenes en el registro:
+{"repositories":["cltraft","srvraft"]}
+

@@ -1,0 +1,35 @@
+[22:08:21] Resultados en: /home/edu/SIS_DIS/Practica5/kubernetes/../validacion/20261203-220821
+[22:08:21] PASO 1: despliegue inicial
+[22:08:21]   OK     cada réplica en un worker distinto
+[22:08:21]   esperando: un único líder
+[22:08:21]   conseguido en 0s: un único líder
+[22:08:21]   OK     hay un único líder
+[22:08:21] PASO 2: 3 escrituras + 3 lecturas
+[22:08:22]   OK     prueba del cliente superada
+[22:08:22]   esperando: réplicas al día
+[22:08:22]   conseguido en 0s: réplicas al día
+[22:08:22]   OK     registro y mapa iguales en las 3 réplicas
+[22:08:22]   commit tras la prueba: 36
+[22:08:22] PASO 3: kubectl delete pod del líder
+[22:08:22]   esperando: un único líder
+[22:08:22]   conseguido en 0s: un único líder
+[22:08:23]   líder: raft-2 en kind-worker4 (commit 36)
+[22:08:24]   kubectl delete pod raft-2
+[22:08:24]   esperando: raft-2 recreado y Ready
+[22:08:27]   conseguido en 3s: raft-2 recreado y Ready
+[22:08:27]   OK     raft-2 regenerado automáticamente
+[22:08:27]   raft-2: kind-worker4 -> kind-worker3
+[22:08:27]   OK     raft-2 regenerado en otro worker
+[22:08:28]   OK     réplicas en workers distintos
+[22:08:28]   esperando: un único líder
+[22:08:43]   (cliente estado: intento 1 sin éxito, se reintenta)
+[22:09:01]   (cliente estado: intento 2 sin éxito, se reintenta)
+[22:09:04]   conseguido en 36s: un único líder
+[22:09:04]   OK     nuevo líder elegido
+[22:09:04]   esperando: réplicas al día
+[22:09:04]   conseguido en 0s: réplicas al día
+[22:09:04]   OK     estado restituido en raft-2 (registro y mapa iguales)
+[22:09:04]   OK     conserva las 36 entradas comprometidas antes
+[22:09:05]   OK     prueba del cliente superada tras la recuperación
+[22:09:05]   kubectl uncordon kind-worker4
+[22:09:05] RESUMEN: 11 OK, 0 FALLO

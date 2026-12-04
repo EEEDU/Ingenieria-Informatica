@@ -1,0 +1,7 @@
+nodo 1 (raft-1.raft-service.default.svc.cluster.local:6000): LÍDER, mandato 125, commit 12, entradas log 12, aplicado 12
+
+Pod líder:  raft-1
+Nodo:       kind-worker
+
+Para tumbarlo:  kubectl delete pod raft-1
+            o:  docker stop kind-worker

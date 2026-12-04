@@ -1,0 +1,13 @@
+[22:00:58] Resultados en: /home/edu/SIS_DIS/Practica5/kubernetes/../validacion/20261203-220058
+[22:00:58] PASO 1: despliegue inicial
+[22:00:58]   OK     cada réplica en un worker distinto
+[22:00:58]   esperando: un único líder
+[22:00:58]   conseguido en 0s: un único líder
+[22:00:58]   OK     hay un único líder
+[22:00:58] PASO 2: 3 escrituras + 3 lecturas
+[22:00:59]   OK     prueba del cliente superada
+[22:00:59]   esperando: réplicas al día
+[22:00:59]   conseguido en 0s: réplicas al día
+[22:00:59]   OK     registro y mapa iguales en las 3 réplicas
+[22:00:59]   commit tras la prueba: 30
+[22:00:59] RESUMEN: 4 OK, 0 FALLO

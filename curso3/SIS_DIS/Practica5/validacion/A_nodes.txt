@@ -1,0 +1,6 @@
+NAME                 STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION                      CONTAINER-RUNTIME
+kind-control-plane   Ready    control-plane   85s   v1.25.3   172.19.0.5    <none>        Ubuntu 22.04.1 LTS   6.18.58.1-microsoft-standard-WSL2   containerd://1.6.9
+kind-worker          Ready    <none>          59s   v1.25.3   172.19.0.2    <none>        Ubuntu 22.04.1 LTS   6.18.58.1-microsoft-standard-WSL2   containerd://1.6.9
+kind-worker2         Ready    <none>          58s   v1.25.3   172.19.0.6    <none>        Ubuntu 22.04.1 LTS   6.18.58.1-microsoft-standard-WSL2   containerd://1.6.9
+kind-worker3         Ready    <none>          58s   v1.25.3   172.19.0.3    <none>        Ubuntu 22.04.1 LTS   6.18.58.1-microsoft-standard-WSL2   containerd://1.6.9
+kind-worker4         Ready    <none>          58s   v1.25.3   172.19.0.4    <none>        Ubuntu 22.04.1 LTS   6.18.58.1-microsoft-standard-WSL2   containerd://1.6.9

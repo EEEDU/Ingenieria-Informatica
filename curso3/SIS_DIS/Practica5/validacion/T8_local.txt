@@ -1,0 +1,28 @@
+=== RUN   TestAcuerdosConFallosYLogs
+=== RUN   TestAcuerdosConFallosYLogs/T8:AcuerdoAPesarDeDesconexionesDeSeguidorYRevisarLog_
+    testintegracionraft1_test.go:586: Before starting following distributed processes:  [127.0.0.1:29070 127.0.0.1:29071 127.0.0.1:29072]
+nodo 1 lider: false commit: 4
+nodo 2 lider: true commit: 4
+nodo 0 lider: false commit: 6
+nodo 1 lider: false commit: 6
+nodo 2 lider: true commit: 6
+nodo 0 commit: 6 aplicado: 6 entradas log: 6 datos: map[clave-1:val-1 clave-2:val-2 clave-3:val-3 clave-4:val-4 clave-5:val-5 clave-6:val-6]
+nodo 1 commit: 6 aplicado: 6 entradas log: 6 datos: map[clave-1:val-1 clave-2:val-2 clave-3:val-3 clave-4:val-4 clave-5:val-5 clave-6:val-6]
+nodo 2 commit: 6 aplicado: 6 entradas log: 6 datos: map[clave-1:val-1 clave-2:val-2 clave-3:val-3 clave-4:val-4 clave-5:val-5 clave-6:val-6]
+............. TestAcuerdosConFallosYLogs/T8:AcuerdoAPesarDeDesconexionesDeSeguidorYRevisarLog_ Superado
+127.0.0.1: 
+Replica 0 (índice 0 ) de [127.0.0.1:29070 127.0.0.1:29071 127.0.0.1:29072]
+
+127.0.0.1: 
+Replica 0 (índice 0 ) de [127.0.0.1:29070 127.0.0.1:29071 127.0.0.1:29072]
+
+127.0.0.1: 
+Replica 1 (índice 1 ) de [127.0.0.1:29070 127.0.0.1:29071 127.0.0.1:29072]
+
+127.0.0.1: 
+Replica 2 (índice 2 ) de [127.0.0.1:29070 127.0.0.1:29071 127.0.0.1:29072]
+
+--- PASS: TestAcuerdosConFallosYLogs (6.09s)
+    --- PASS: TestAcuerdosConFallosYLogs/T8:AcuerdoAPesarDeDesconexionesDeSeguidorYRevisarLog_ (6.04s)
+PASS
+ok  	raft/internal/testintegracionraft1	6.104s

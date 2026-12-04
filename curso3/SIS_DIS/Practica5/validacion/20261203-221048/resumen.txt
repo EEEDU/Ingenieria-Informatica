@@ -1,0 +1,68 @@
+[22:10:48] Resultados en: /home/edu/SIS_DIS/Practica5/kubernetes/../validacion/20261203-221048
+[22:10:48] PASO 1: despliegue inicial
+[22:10:48]   OK     cada réplica en un worker distinto
+[22:10:48]   esperando: un único líder
+[22:10:48]   conseguido en 0s: un único líder
+[22:10:48]   OK     hay un único líder
+[22:10:48] PASO 2: 3 escrituras + 3 lecturas
+[22:10:49]   OK     prueba del cliente superada
+[22:10:49]   esperando: réplicas al día
+[22:10:49]   conseguido en 0s: réplicas al día
+[22:10:49]   OK     registro y mapa iguales en las 3 réplicas
+[22:10:49]   commit tras la prueba: 48
+[22:10:49] PASO 3: kubectl delete pod del líder
+[22:10:49]   esperando: un único líder
+[22:10:49]   conseguido en 0s: un único líder
+[22:10:49]   líder: raft-0 en kind-worker (commit 48)
+[22:10:51]   kubectl delete pod raft-0
+[22:10:51]   esperando: raft-0 recreado y Ready
+[22:10:54]   conseguido en 3s: raft-0 recreado y Ready
+[22:10:54]   OK     raft-0 regenerado automáticamente
+[22:10:54]   raft-0: kind-worker -> kind-worker4
+[22:10:54]   OK     raft-0 regenerado en otro worker
+[22:10:54]   OK     réplicas en workers distintos
+[22:10:54]   esperando: un único líder
+[22:11:09]   (cliente estado: intento 1 sin éxito, se reintenta)
+[22:11:27]   (cliente estado: intento 2 sin éxito, se reintenta)
+[22:11:30]   conseguido en 36s: un único líder
+[22:11:30]   OK     nuevo líder elegido
+[22:11:30]   esperando: réplicas al día
+[22:11:31]   conseguido en 1s: réplicas al día
+[22:11:31]   OK     estado restituido en raft-0 (registro y mapa iguales)
+[22:11:31]   OK     conserva las 48 entradas comprometidas antes
+[22:11:31]   OK     prueba del cliente superada tras la recuperación
+[22:11:31]   kubectl uncordon kind-worker
+[22:11:31] PASO 4: docker stop del nodo del líder
+[22:11:31]   esperando: un único líder
+[22:11:32]   conseguido en 1s: un único líder
+[22:11:32]   líder: raft-1 en kind-worker2
+[22:11:32]   el cliente está en kind-worker2: se mueve a otro nodo
+[22:12:05]   cliente ahora en kind-worker
+[22:12:06]   docker stop kind-worker2
+[22:12:06]   esperando: un único líder
+[22:12:20]   conseguido en 14s: un único líder
+[22:12:20]   OK     nuevo líder con 2 réplicas
+[22:12:21]   OK     prueba del cliente superada con 2 réplicas
+[22:12:24]   commit con raft-1 caído: 60
+[22:12:24]   esperando: kind-worker2 NotReady
+[22:12:49]   conseguido en 25s: kind-worker2 NotReady
+[22:12:49]   OK     kind-worker2 detectado como NotReady
+[22:12:49]   esperando: raft-1 Terminating
+[22:13:05]   conseguido en 16s: raft-1 Terminating
+[22:13:05]   OK     raft-1 en estado Terminating
+[22:13:36]   OK     raft-1 sigue en Terminating 30 s después (no se recrea solo)
+[22:13:36]   kubectl delete pod raft-1 --force --grace-period=0
+[22:13:36]   esperando: raft-1 recreado y Ready
+[22:13:39]   conseguido en 3s: raft-1 recreado y Ready
+[22:13:39]   OK     raft-1 regenerado tras confirmar el borrado
+[22:13:39]   raft-1: kind-worker2 -> kind-worker
+[22:13:39]   OK     raft-1 regenerado en otro worker
+[22:13:39]   OK     réplicas en workers distintos
+[22:13:39]   esperando: réplicas al día
+[22:14:11]   conseguido en 32s: réplicas al día
+[22:14:11]   OK     estado restituido en raft-1 (registro y mapa iguales)
+[22:14:11]   OK     incluye las entradas comprometidas con el nodo caído (commit >= 60)
+[22:14:11]   docker start kind-worker2
+[22:14:11]   esperando: kind-worker2 Ready de nuevo
+[22:14:18]   conseguido en 7s: kind-worker2 Ready de nuevo
+[22:14:18] RESUMEN: 21 OK, 0 FALLO

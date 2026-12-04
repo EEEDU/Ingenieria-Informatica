@@ -1,0 +1,9 @@
+nodo 0 (raft-0.raft-service.default.svc.cluster.local:6000): seguidor, mandato 118, commit 0, entradas log 0, aplicado 0
+    log:   []
+    datos: map[]
+nodo 1 (raft-1.raft-service.default.svc.cluster.local:6000): LÍDER, mandato 118, commit 0, entradas log 0, aplicado 0
+    log:   []
+    datos: map[]
+nodo 2 (raft-2.raft-service.default.svc.cluster.local:6000): seguidor, mandato 118, commit 0, entradas log 0, aplicado 0
+    log:   []
+    datos: map[]

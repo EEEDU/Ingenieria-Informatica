@@ -1,0 +1,7 @@
+escribir clave-1=val-1 -> índice 43, mandato 396, devuelve "val-1", ok true
+escribir clave-2=val-2 -> índice 44, mandato 396, devuelve "val-2", ok true
+escribir clave-3=val-3 -> índice 45, mandato 396, devuelve "val-3", ok true
+leer clave-1 -> índice 46, mandato 396, devuelve "val-1", ok true
+leer clave-2 -> índice 47, mandato 396, devuelve "val-2", ok true
+leer clave-3 -> índice 48, mandato 396, devuelve "val-3", ok true
+PRUEBA SUPERADA

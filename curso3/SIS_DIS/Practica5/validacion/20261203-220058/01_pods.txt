@@ -1,0 +1,5 @@
+NAME      READY   STATUS    RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+cliente   1/1     Running   0          20m   10.244.3.2   kind-worker2   <none>           <none>
+raft-0    1/1     Running   0          11m   10.244.1.2   kind-worker    <none>           <none>
+raft-1    1/1     Running   0          15m   10.244.3.4   kind-worker2   <none>           <none>
+raft-2    1/1     Running   0          20m   10.244.4.2   kind-worker4   <none>           <none>

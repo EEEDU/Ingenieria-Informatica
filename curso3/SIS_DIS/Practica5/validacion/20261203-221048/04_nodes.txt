@@ -1,0 +1,6 @@
+NAME                 STATUS     ROLES           AGE   VERSION
+kind-control-plane   Ready      control-plane   34m   v1.25.3
+kind-worker          Ready      <none>          33m   v1.25.3
+kind-worker2         NotReady   <none>          33m   v1.25.3
+kind-worker3         Ready      <none>          33m   v1.25.3
+kind-worker4         Ready      <none>          33m   v1.25.3

@@ -1,0 +1,86 @@
+# Manifiesto con 2 objetos (separados por "---"): Service + StatefulSet.
+# Todo objeto Kubernetes tiene la misma forma:
+#   apiVersion + kind  -> qué tipo de objeto es
+#   metadata           -> nombre y etiquetas (labels)
+#   spec               -> el estado deseado; Kubernetes trabaja para alcanzarlo
+# Se aplica con: kubectl apply -f raft_statefulset.yml
+
+# Service headless: no reparte tráfico, solo da de alta en el DNS a cada pod
+# con un nombre fijo: raft-<i>.raft-service.default.svc.cluster.local
+apiVersion: v1
+kind: Service
+metadata:
+  name: raft-service              # forma parte del nombre DNS de cada pod
+  labels:
+    app: raft
+spec:
+  clusterIP: None                 # headless: sin IP virtual ni balanceo
+  publishNotReadyAddresses: true  # dar de alta el DNS sin esperar a "Ready"
+                                  # (las réplicas necesitan verse para elegir líder)
+  selector:
+    app: raft                     # los pods con esta etiqueta
+  ports:
+  - port: 6000                    # puerto del Service
+    name: raft-port
+    protocol: TCP
+    targetPort: 6000              # puerto del contenedor (Listen ":6000" en main.go)
+---
+# StatefulSet: 3 réplicas con identidad estable (raft-0, raft-1, raft-2).
+# Si un pod muere, se vuelve a crear con el MISMO nombre (y el mismo DNS).
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: raft
+spec:
+  serviceName: raft-service       # el Service headless de arriba
+  replicas: 3
+  podManagementPolicy: Parallel   # arrancar los 3 a la vez, sin esperar uno a otro
+  selector:                       # qué pods son "míos": los de app=raft...
+    matchLabels:
+      app: raft
+  template:                       # ...y así es cada pod que crea (plantilla)
+    metadata:
+      labels:
+        app: raft                 # debe coincidir con selector (y con el Service)
+    spec:
+      # al borrar un pod: SIGTERM y, si no termina en 10 s, SIGKILL
+      terminationGracePeriodSeconds: 10
+      # Cada réplica en un worker distinto (requisito del enunciado):
+      # no se puede poner un pod app=raft en un nodo (hostname) que ya tenga otro.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app: raft
+            topologyKey: kubernetes.io/hostname
+      # Si su nodo cae (docker stop), reaccionar en 10 s en vez de 300 s
+      tolerations:
+      - key: node.kubernetes.io/unreachable
+        operator: Exists
+        effect: NoExecute
+        tolerationSeconds: 10
+      - key: node.kubernetes.io/not-ready
+        operator: Exists
+        effect: NoExecute
+        tolerationSeconds: 10
+      containers:
+      - name: srvraft
+        image: localhost:5001/srvraft:latest
+        imagePullPolicy: Always   # bajar siempre la última :latest del registro
+        env:
+        - name: MINOMBREPOD       # raft-0, raft-1, raft-2
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        # Argumentos de srvraft: <nombre del pod> <dirección réplica 0> <1> <2>
+        # Kubernetes sustituye $(MINOMBREPOD) por el valor de la variable, y
+        # main.go saca el índice del nombre (raft-2 -> 2) con indiceDeNombre.
+        command:
+        - /srvraft
+        - $(MINOMBREPOD)
+        - raft-0.raft-service.default.svc.cluster.local:6000
+        - raft-1.raft-service.default.svc.cluster.local:6000
+        - raft-2.raft-service.default.svc.cluster.local:6000
+        ports:
+        - containerPort: 6000     # informativo: el puerto lo abre el propio programa
